@@ -8,6 +8,8 @@ import org.com.searching.game.manual.api.dto.OllamaGenerateResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class AiGenerateService {
@@ -18,19 +20,20 @@ public class AiGenerateService {
     private final OllamaClient ollamaClient;
 
     public AiGenerateResponse askGameManual(AiGenerateRequest request) {
+        long start = System.currentTimeMillis();
         OllamaGenerateResponse ollamaGenerateResponse = ollamaClient.generate(
+                model,
                 request.prompt(),
-                model);
+                Map.of("temperature", request.temperature())
+        );
+
+        long durationMs = System.currentTimeMillis() - start;
 
         return new AiGenerateResponse(
                 ollamaGenerateResponse.model(),
                 ollamaGenerateResponse.response(),
-                getDurationMs()
+                durationMs
         );
     }
 
-    private Long getDurationMs() {
-        long start = System.currentTimeMillis();
-        return System.currentTimeMillis() - start;
-    }
 }

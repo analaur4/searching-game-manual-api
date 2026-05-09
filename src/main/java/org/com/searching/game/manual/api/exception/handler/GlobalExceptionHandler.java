@@ -33,23 +33,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({UnexpectErrorException.class, OllamaUnavailableException.class})
     public ResponseEntity<ApiError> unexpectedErrorException(RuntimeException runtimeException) {
         final ApiError apiError = ApiError.builder()
-                .code(HttpStatus.INTERNAL_SERVER_ERROR.value())
-                .status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+                .code(HttpStatus.SERVICE_UNAVAILABLE.value())
+                .status(HttpStatus.SERVICE_UNAVAILABLE.name())
                 .errors(List.of(runtimeException.getMessage()))
                 .build();
 
-        return new ResponseEntity<>(apiError, HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    @ExceptionHandler(TimeoutException.class)
-    public ResponseEntity<ApiError> timeoutException(RuntimeException runtimeException) {
-        final ApiError apiError = ApiError.builder()
-                .code(HttpStatus.REQUEST_TIMEOUT.value())
-                .status(HttpStatus.REQUEST_TIMEOUT.name())
-                .errors(List.of(runtimeException.getMessage()))
-                .build();
-
-        return new ResponseEntity<>(apiError, HttpStatus.REQUEST_TIMEOUT);
+        return new ResponseEntity<>(apiError, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
     @ExceptionHandler(OllamaBadRequestException.class)

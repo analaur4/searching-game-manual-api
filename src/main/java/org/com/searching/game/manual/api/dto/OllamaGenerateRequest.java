@@ -1,4 +1,10 @@
 package org.com.searching.game.manual.api.dto;
 
-public record OllamaGenerateRequest(String prompt, String model, Boolean stream) {
-}
+import java.util.Map;
+
+public record OllamaGenerateRequest(
+        String model,
+        String prompt,
+        Boolean stream,
+        Map<String, Object> options
+) { }

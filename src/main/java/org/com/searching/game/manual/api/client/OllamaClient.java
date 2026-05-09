@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.Duration;
+import java.util.Map;
 
 @Slf4j
 @Component
@@ -25,13 +26,8 @@ public class OllamaClient {
 
     private final WebClient ollamaWebClient;
 
-    public OllamaGenerateResponse generate(String model, String prompt) throws RuntimeException {
-        OllamaGenerateRequest request =
-                new OllamaGenerateRequest(
-                        model,
-                        prompt,
-                        false
-                );
+    public OllamaGenerateResponse generate(String model, String prompt, Map<String, Object> temperature) throws RuntimeException {
+        OllamaGenerateRequest request = new OllamaGenerateRequest(model, prompt, false, temperature);
 
         log.info("Model enviado para Ollama: [{}]", request.model());
         log.info("Prompt enviado para Ollama: [{}]", request.prompt());
@@ -55,6 +51,10 @@ public class OllamaClient {
                     )
                     .bodyToMono(OllamaGenerateResponse.class)
                     .timeout(Duration.ofSeconds(timeoutSeconds))
+                    .onErrorMap(
+                            java.util.concurrent.TimeoutException.class,
+                            exception -> new TimeoutException()
+                            )
                     .block();
         } catch (TimeoutException e) {
             log.error("Ollama request timed out: {}", e.getMessage());
