@@ -1,5 +1,6 @@
 package org.com.searching.game.manual.api.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.com.searching.game.manual.api.dto.AiGenerateRequest;
 import org.com.searching.game.manual.api.dto.AiGenerateResponse;
@@ -17,7 +18,7 @@ public class AiGenerateController {
     private final AiGenerateService aiService;
 
     @PostMapping("/generate")
-    public AiGenerateResponse generate(@RequestBody AiGenerateRequest request) {
+    public AiGenerateResponse generate(@RequestBody @Valid AiGenerateRequest request) {
         return aiService.askGameManual(request);
     }
 }

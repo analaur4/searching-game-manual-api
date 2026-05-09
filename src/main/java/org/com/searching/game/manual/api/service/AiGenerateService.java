@@ -8,8 +8,6 @@ import org.com.searching.game.manual.api.dto.OllamaGenerateResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
-
 @Service
 @RequiredArgsConstructor
 public class AiGenerateService {
@@ -26,7 +24,13 @@ public class AiGenerateService {
 
         return new AiGenerateResponse(
                 ollamaGenerateResponse.model(),
-                ollamaGenerateResponse.response()
+                ollamaGenerateResponse.response(),
+                getDurationMs()
         );
+    }
+
+    private Long getDurationMs() {
+        long start = System.currentTimeMillis();
+        return System.currentTimeMillis() - start;
     }
 }
