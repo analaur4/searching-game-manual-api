@@ -52,6 +52,17 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(TimeoutException.class)
+    public ResponseEntity<ApiError> timeoutException(RuntimeException runtimeException) {
+        ApiError apiError = ApiError.builder()
+                .code(HttpStatus.GATEWAY_TIMEOUT.value())
+                .status(HttpStatus.GATEWAY_TIMEOUT.name())
+                .errors(List.of(runtimeException.getMessage()))
+                .build();
+
+        return new ResponseEntity<>(apiError, HttpStatus.GATEWAY_TIMEOUT);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiValidationErrorResponse> handleValidation(
             MethodArgumentNotValidException exception

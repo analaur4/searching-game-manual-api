@@ -26,11 +26,8 @@ public class OllamaClient {
 
     private final WebClient ollamaWebClient;
 
-    public OllamaGenerateResponse generate(String model, String prompt, Map<String, Object> temperature) throws RuntimeException {
-        OllamaGenerateRequest request = new OllamaGenerateRequest(model, prompt, false, temperature);
-
-        log.info("Model enviado para Ollama: [{}]", request.model());
-        log.info("Prompt enviado para Ollama: [{}]", request.prompt());
+    public OllamaGenerateResponse generate(String model, String prompt, Map<String, Object> options) throws RuntimeException {
+        OllamaGenerateRequest request = new OllamaGenerateRequest(model, prompt, false, options);
 
         try {
             return ollamaWebClient
