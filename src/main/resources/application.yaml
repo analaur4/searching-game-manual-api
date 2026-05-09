@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: searching-game-manual-api
+
+ollama:
+  default-model: qwen3.5:9b
+  base-url: http://localhost:11434
+  timeout-seconds: 60
